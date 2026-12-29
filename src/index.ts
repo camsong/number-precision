@@ -37,8 +37,9 @@ function digitLength(num: NumberType): number {
  * @param num The input number
  */
 function float2Fixed(num: NumberType): number {
-  if (num.toString().indexOf('e') === -1) {
-    return Number(num.toString().replace('.', ''));
+  const str = num.toString();
+  if (!/[eE]/.test(str)) {
+    return Number(str.replace('.', ''));
   }
   const dLen = digitLength(num);
   return dLen > 0 ? strip(Number(num) * Math.pow(10, dLen)) : Number(num);
