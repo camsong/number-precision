@@ -56,6 +56,16 @@ test('NP.float2Fixed can change float to fixed', (t) => {
   t.true(NP.float2Fixed('1.23456e-7') === 123456);
 });
 
+test('NP handles uppercase exponents in numeric strings', (t) => {
+  t.is(NP.float2Fixed('1.23E-5'), 123);
+  t.is(NP.float2Fixed('-1.23E+1'), -123);
+  t.is(NP.float2Fixed('1.23E2'), 123);
+  t.is(NP.times('1.23E-5', 100), 0.00123);
+  t.is(NP.divide('1.23E+2', 100), 1.23);
+  t.is(NP.plus('1E-2', 0.02), 0.03);
+  t.is(NP.minus(0.03, '1E-2'), 0.02);
+});
+
 test('NP.plus can do plus operation', (t) => {
   t.true(NP.plus(0.1, 0.2) === 0.3);
   t.true(NP.plus(2.3, 2.4) === 4.7);
